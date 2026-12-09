@@ -1,0 +1,290 @@
+<title>Pre-Print Desk</title>
+<meta name="claude:search" content="A pre-release briefing page for scheduled US market-moving data: CPI, PPI, jobs report, and Fed decisions. Generates automated hot-or-cool signals from public indicators before each release, shows live countdowns in South African time, what to watch beforehand, and a calculator that turns a forecast-versus-consensus gap into the usual market lean. Similar to an economic calendar with a trader's pre-event checklist.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; a single big countdown leads, then the calendar rows, then tools. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --fg:#14202b; --muted:#566574; --line:#d3dae1;
+  --accent:#0b6a8a; --accent-ink:#ffffff; --warn:#a35a00; --warn-bg:#fbefd9; --good:#1e7a46; --bad:#b3322b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d141a; --surface:#142029; --fg:#e6edf2; --muted:#8fa1af; --line:#25343f;
+  --accent:#5fb8d6; --accent-ink:#06222c; --warn:#f0b35a; --warn-bg:#2b2112; --good:#58c183; --bad:#ef7d75; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d141a; --surface:#142029; --fg:#e6edf2; --muted:#8fa1af; --line:#25343f;
+  --accent:#5fb8d6; --accent-ink:#06222c; --warn:#f0b35a; --warn-bg:#2b2112; --good:#58c183; --bad:#ef7d75; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body);padding-block:0 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-block:1.4rem 1rem;border-bottom:1px solid var(--line)}
+.brand{font:700 1.35rem/1 var(--display);letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.clock{font:400 .8rem var(--mono);color:var(--muted)}
+h2{font:700 1.5rem/1.15 var(--display);margin:3rem 0 .4rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 1.2rem;max-width:62ch}
+.label{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* hero */
+.hero{margin-top:2rem;padding:1.6rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.hero h1{font:700 clamp(1.8rem,5vw,2.8rem)/1.05 var(--display);margin:.4rem 0 .3rem;letter-spacing:-.02em;text-wrap:balance}
+.when{color:var(--muted);margin:0 0 1.2rem}
+.count{display:flex;gap:.6rem;flex-wrap:wrap}
+.unit{min-width:4.6rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:4px}
+.unit b{display:block;font:500 2rem/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.unit i{font:normal 500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.watch{margin:1.2rem 0 0;padding:.8rem 1rem;background:var(--warn-bg);color:var(--fg);border-radius:4px;font-size:.92rem}
+.watch strong{color:var(--warn)}
+/* calendar */
+.cal{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.2rem 1rem;align-items:center;padding:.85rem .1rem;border-bottom:1px solid var(--line)}
+.row .d{font:500 .85rem var(--mono)}
+.row .d small{display:block;color:var(--muted);font-weight:400}
+.row .t{font-weight:600;min-width:0}
+.row .t small{display:block;font-weight:400;color:var(--muted)}
+.tag{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:.2rem .5rem;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.high{border-color:var(--accent);color:var(--accent)}
+.row.done{opacity:.6}
+.row .cd{font:400 .78rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.row{grid-template-columns:1fr auto}.row .d{grid-column:1/-1}}
+/* signals */
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.sig{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;min-width:0}
+.sig h3{font:700 1rem/1.25 var(--display);margin:.5rem 0 .1rem}
+.sig .when2{font:400 .78rem var(--mono);color:var(--muted)}
+.pill{display:inline-block;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:.2rem .5rem;border-radius:3px;border:1px solid var(--accent);color:var(--accent)}
+.sig .big{font:700 1.2rem/1.2 var(--display);margin:.6rem 0 .2rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.chip{font:500 .75rem var(--mono);padding:.2rem .45rem;border:1px solid var(--line);border-radius:3px}
+.sig ul{padding-left:1rem;margin:.5rem 0 0;font-size:.84rem;color:var(--muted)}
+.sig li{margin:.25rem 0}
+.sig li.p::marker{color:var(--good)}.sig li.n::marker{color:var(--bad)}
+.banner{padding:.7rem 1rem;background:var(--warn-bg);border-radius:4px;margin-bottom:1rem;font-size:.9rem}
+.banner strong{color:var(--warn)}
+/* tool */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.3rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+label{display:block;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+select,input{width:100%;font:400 1rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.55rem .6rem}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.result{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.verdict{font:700 1.3rem/1.2 var(--display);margin:.2rem 0 .8rem}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.mv{padding:.6rem .7rem;border:1px solid var(--line);border-radius:4px}
+.mv b{display:block;font:500 1.15rem var(--mono)}
+.up{color:var(--good)}.dn{color:var(--bad)}.fl{color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin:.9rem 0 0;max-width:68ch}
+/* indicators */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.cols h3{font:700 1.05rem var(--display);margin:0 0 .5rem}
+.cols ul{margin:0;padding-left:1.1rem;color:var(--fg)}
+.cols li{margin:.35rem 0}
+a{color:var(--accent)}
+.limits{border-left:3px solid var(--warn);padding:.2rem 0 .2rem 1rem;max-width:68ch}
+.limits p{margin:.5rem 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+footer ul{padding-left:1.1rem}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brand">Pre-Print <span>Desk</span></div>
+  <div class="clock" id="clock">&nbsp;</div>
+</header>
+
+<section class="hero" aria-live="off">
+  <div class="label">Next scheduled release</div>
+  <h1 id="nextTitle">Loading</h1>
+  <p class="when" id="nextWhen"></p>
+  <div class="count" id="nextCount"></div>
+  <p class="watch" id="nextWatch"></p>
+</section>
+
+<h2>Automated signals</h2>
+<p class="sub">For each upcoming release, public indicators vote on whether the print will come in hot or cool against consensus. Agreement between the votes sets the confidence. Confidence describes how many indicators agree. It is not a win probability.</p>
+<div id="sigBanner"></div>
+<div class="sigs" id="sigs"><div class="sig">Loading signals</div></div>
+<p class="note" id="track"></p>
+
+<h2>Release calendar</h2>
+<p class="sub">Every date below comes from the Federal Reserve and Bureau of Labor Statistics calendars. Times are shown in your local time. The desk knows these are coming days or weeks ahead, which is the only kind of news that can be called before it happens.</p>
+<div class="cal" id="cal"></div>
+
+<h2>Forecast vs consensus</h2>
+<p class="sub">Markets move on the gap between the number and what was expected, not on the number itself. Enter the consensus you read off a calendar and your own estimate. The lean shows what the usual reaction would be if you are right. Your entries stay in this browser.</p>
+<div class="tool">
+  <div class="fields">
+    <div><label for="kind">Release type</label>
+      <select id="kind">
+        <option value="cpi">Inflation (CPI / PPI, % m/m)</option>
+        <option value="nfp">Jobs report (NFP, thousands)</option>
+        <option value="fomc">Fed decision (% chance of a cut)</option>
+      </select></div>
+    <div><label for="cons" id="consL">Consensus</label><input id="cons" type="number" step="any" inputmode="decimal" value="0.3"></div>
+    <div><label for="est" id="estL">Your estimate</label><input id="est" type="number" step="any" inputmode="decimal" value="0.4"></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="label">Lean</div>
+    <div class="verdict" id="verdict"></div>
+    <div class="moves" id="moves"></div>
+    <p class="note" id="toolNote"></p>
+  </div>
+</div>
+
+<h2>What to check before each type of release</h2>
+<p class="sub">Public leading indicators that tend to shift expectations before the print. None of them guarantee the outcome.</p>
+<div class="cols">
+  <div><h3>Inflation (CPI, PPI)</h3><ul>
+    <li>Cleveland Fed inflation nowcast for the coming month</li>
+    <li>Gasoline and used-car price trends over the reference month</li>
+    <li>Prior month's core reading and any revisions</li>
+    <li>Earlier PPI or import price moves in the same cycle</li></ul></div>
+  <div><h3>Jobs (NFP)</h3><ul>
+    <li>ADP private payrolls, released two days earlier</li>
+    <li>Weekly jobless claims in the survey week</li>
+    <li>ISM employment sub-indexes and JOLTS openings</li>
+    <li>Revisions to the previous two months</li></ul></div>
+  <div><h3>Fed decisions and minutes</h3><ul>
+    <li>Fed funds futures pricing (CME FedWatch)</li>
+    <li>Speeches by voting members before the blackout starts</li>
+    <li>The last statement's wording, since changes are what move markets</li>
+    <li>Prediction-market odds on the next move</li></ul></div>
+</div>
+
+<h2>What this cannot do</h2>
+<div class="limits">
+  <p>Nobody can reliably call unscheduled news such as sudden policy posts, geopolitical shocks or company surprises. Any service that claims a confidence score on those is selling a guess. The desk sticks to events with a fixed date, and gives you a structured way to form your own view.</p>
+  <p>Acting on information that is not public, such as leaked data before an embargo lifts, is illegal in most markets. Everything here is public. This is education, not financial advice, and trading carries a real risk of loss.</p>
+</div>
+
+<footer>
+  <div class="label">Sources</div>
+  <ul>
+    <li><a href="https://www.bls.gov/schedule/news_release/cpi.htm" target="_blank" rel="noopener">BLS release schedule: CPI</a></li>
+    <li><a href="https://www.bls.gov/schedule/news_release/empsit.htm" target="_blank" rel="noopener">BLS release schedule: Employment Situation</a></li>
+    <li><a href="https://www.federalreserve.gov/newsevents/2026-december.htm" target="_blank" rel="noopener">Federal Reserve calendar, December 2026</a></li>
+    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">FOMC meeting calendars</a></li>
+  </ul>
+  The January 2027 FOMC date comes from a third-party calendar. Confirm it on federalreserve.gov. Dates reflect the schedules as of 9 December 2026 and can change.
+</footer>
+</div>
+
+<script>
+(function(){
+  // All times in UTC. US releases at 08:30 ET = 13:30 UTC in winter; FOMC 14:00 ET = 19:00 UTC.
+  var EVENTS=[
+    {id:"fomc-dec",t:"2026-12-09T19:00:00Z",title:"FOMC rate decision and projections",sub:"December 8 to 9 meeting, with dot plot. Press conference follows.",tag:"High impact",high:1,
+     watch:"Already released. Compare the statement and dot plot with what futures had priced."},
+    {id:"cpi-nov",t:"2026-12-10T13:30:00Z",title:"Consumer Price Index, November",sub:"Arrives the day after the Fed decision, so the Fed did not see it.",tag:"High impact",high:1,
+     watch:"Look at the Cleveland Fed nowcast and the consensus for core CPI. A miss of 0.1 point in core is usually enough to move rate pricing."},
+    {id:"ppi-nov",t:"2026-12-15T13:30:00Z",title:"Producer Price Index, November",sub:"Pipeline inflation. Often a smaller mover than CPI.",tag:"Medium",
+     watch:"Check whether CPI surprised first, since PPI tends to confirm or soften that story."},
+    {id:"min-dec",t:"2026-12-30T19:00:00Z",title:"FOMC minutes, December meeting",sub:"Three weeks after the decision.",tag:"Medium",
+     watch:"Read for how many members leaned toward the next move and how strongly."},
+    {id:"nfp-dec",t:"2027-01-08T13:30:00Z",title:"Employment Situation, December",sub:"Non-farm payrolls, unemployment rate, wages.",tag:"High impact",high:1,
+     watch:"ADP lands two days earlier. Weekly claims and revisions to prior months matter as much as the headline."},
+    {id:"cpi-jan",t:"2027-01-13T13:30:00Z",title:"Consumer Price Index, December",sub:"Year-end inflation print.",tag:"High impact",high:1,
+     watch:"Check energy prices over December and seasonal factors, which can distort the first reading after year end."},
+    {id:"ppi-jan",t:"2027-01-14T13:30:00Z",title:"Producer Price Index, December",sub:"Follows CPI by one day.",tag:"Medium",
+     watch:"Read it against the CPI surprise from the day before."},
+    {id:"fomc-jan",t:"2027-01-27T19:00:00Z",title:"FOMC rate decision, January",sub:"January 26 to 27 meeting. Date from a third-party calendar.",tag:"High impact",high:1,
+     watch:"Confirm the date on federalreserve.gov, then track fed funds futures in the final week."}
+  ];
+  var tz="Africa/Johannesburg";
+  function fmtDate(d){return new Intl.DateTimeFormat("en-ZA",{weekday:"short",day:"numeric",month:"short",timeZone:tz}).format(d)}
+  function fmtTime(d){return new Intl.DateTimeFormat("en-ZA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tz}).format(d)}
+  function fmtYear(d){return new Intl.DateTimeFormat("en-ZA",{year:"numeric",timeZone:tz}).format(d)}
+  function pad(n){return n<10?"0"+n:""+n}
+  function parts(ms){var s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+
+  var cal=document.getElementById("cal");
+  EVENTS.forEach(function(e){
+    var d=new Date(e.t);e.date=d;
+    var r=document.createElement("div");r.className="row";r.id=e.id;
+    r.innerHTML='<div class="d">'+fmtDate(d)+' '+fmtYear(d)+'<small>'+fmtTime(d)+' local</small></div>'+
+      '<div class="t">'+e.title+'<small>'+e.sub+'</small></div>'+
+      '<div><span class="tag'+(e.high?' high':'')+'">'+e.tag+'</span><div class="cd" data-cd="'+e.id+'"></div></div>';
+    cal.appendChild(r);
+  });
+
+  function tick(){
+    var now=Date.now();
+    document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-ZA",{dateStyle:"medium",timeStyle:"medium",timeZone:tz}).format(new Date(now))+" · Johannesburg";
+    var next=null;
+    EVENTS.forEach(function(e){
+      var ms=e.date-now,row=document.getElementById(e.id),cd=row.querySelector("[data-cd]");
+      if(ms<=0){row.classList.add("done");cd.textContent="Released"}
+      else{row.classList.remove("done");var p=parts(ms);cd.textContent=p.d+"d "+pad(p.h)+"h "+pad(p.m)+"m";if(!next)next=e}
+    });
+    if(next){
+      var p=parts(next.date-now);
+      document.getElementById("nextTitle").textContent=next.title;
+      document.getElementById("nextWhen").textContent=fmtDate(next.date)+" "+fmtYear(next.date)+" at "+fmtTime(next.date)+" local time";
+      document.getElementById("nextCount").innerHTML=[["days",p.d],["hours",p.h],["minutes",p.m],["seconds",p.s]].map(function(x){return '<div class="unit"><b>'+pad(x[1])+'</b><i>'+x[0]+'</i></div>'}).join("");
+      document.getElementById("nextWatch").innerHTML="<strong>Before it prints.</strong> "+next.watch;
+    }
+  }
+  tick();setInterval(tick,1000);
+
+  // Automated signals, generated by engine.py
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var DW={hot:"Hot",cool:"Cool",neutral:"Neutral",none:"No signal"};
+  function renderSignals(d){
+    var box=document.getElementById("sigs"),now=Date.now();
+    if(d.mode==="demo")document.getElementById("sigBanner").innerHTML='<div class="banner"><strong>Sample data.</strong> These signals use made-up indicator values to show the layout. Run the engine with a FRED key to get live ones.</div>';
+    var list=d.signals.filter(function(s){return new Date(s.time)>now});
+    box.innerHTML=list.length?list.map(function(s){
+      var dt=new Date(s.time);
+      var chips=s.lean?Object.keys(s.lean).map(function(k){var v=s.lean[k];return '<span class="chip '+(v>0?'up':v<0?'dn':'fl')+'">'+esc(k)+' '+(v>0?'▲':v<0?'▼':'–')+'</span>'}).join(""):"";
+      var votes=s.votes.map(function(v){return '<li class="'+(v.vote>0?'p':v.vote<0?'n':'')+'">'+esc(v.why)+'</li>'}).join("");
+      return '<div class="sig"><span class="pill">'+esc(DW[s.direction]||s.direction)+' · '+esc(s.confidence)+' confidence</span>'+
+        '<h3>'+esc(s.title)+'</h3><div class="when2">'+fmtDate(dt)+' '+fmtTime(dt)+' local</div>'+
+        '<div class="big">'+esc(s.summary)+'</div>'+(chips?'<div class="chips">'+chips+'</div>':'')+'<ul>'+votes+'</ul></div>';
+    }).join(""):'<div class="sig">No upcoming events in the signal file.</div>';
+  }
+  fetch("signals.json",{cache:"no-store"}).then(function(r){return r.json()}).then(renderSignals).catch(function(){document.getElementById("sigs").innerHTML='<div class="sig">Signals have not been generated yet. Run the engine to create signals.json.</div>'});
+  fetch("history.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(h){
+    var c=h.calls||[],hit=c.filter(function(x){return x.result==="hit"}).length,graded=c.filter(function(x){return x.result!=="push"}).length;
+    document.getElementById("track").textContent=graded?"Track record: "+hit+" of "+graded+" graded calls were right.":"Track record: no graded calls yet. After each release, record the result with the engine and the tally appears here.";
+  }).catch(function(){});
+
+  // Lean tool
+  var K={
+    cpi:{cl:"Consensus (% m/m)",el:"Your estimate (% m/m)",c:0.3,e:0.4,th:0.05,unit:" pt",hot:1,
+         word:["Hotter than expected","Cooler than expected","In line"],
+         note:"Hotter inflation raises the odds of higher-for-longer rates, which usually lifts the dollar and yields and weighs on gold and growth stocks."},
+    nfp:{cl:"Consensus (thousands)",el:"Your estimate (thousands)",c:100,e:150,th:25,unit:"k",hot:1,
+         word:["Stronger than expected","Weaker than expected","In line"],
+         note:"Strong jobs data usually reads as fewer cuts. Weak data can lift stocks on cut hopes or sink them on growth fears, depending on the regime."},
+    fomc:{cl:"Market-implied chance of a cut (%)",el:"Your chance of a cut (%)",c:20,e:40,th:10,unit:" pt",hot:-1,
+         word:["More dovish than priced","More hawkish than priced","In line with pricing"],
+         note:"A decision that is more dovish than futures expected usually weakens the dollar and helps gold and equities. The statement and dot plot can matter more than the rate itself."}
+  };
+  var kind=document.getElementById("kind"),cons=document.getElementById("cons"),est=document.getElementById("est");
+  function save(){try{localStorage.setItem("ppd",JSON.stringify({k:kind.value,c:cons.value,e:est.value}))}catch(x){}}
+  function load(){try{var s=JSON.parse(localStorage.getItem("ppd")||"null");if(s){kind.value=s.k;cons.value=s.c;est.value=s.e;return true}}catch(x){}return false}
+  function render(){
+    var k=K[kind.value];
+    document.getElementById("consL").textContent=k.cl;document.getElementById("estL").textContent=k.el;
+    var c=parseFloat(cons.value),e=parseFloat(est.value),v=document.getElementById("verdict"),m=document.getElementById("moves");
+    document.getElementById("toolNote").textContent=k.note+" These are rules of thumb. The first reaction often reverses.";
+    if(isNaN(c)||isNaN(e)){v.textContent="Enter both numbers";m.innerHTML="";return}
+    var diff=e-c,dir=Math.abs(diff)<k.th?0:(diff>0?1:-1);
+    // "tight" = +1 means rates-up pressure; for fomc, a higher cut chance is dovish (-1)
+    var tight=dir*k.hot;
+    var wi=dir===0?2:(tight>0?0:1);
+    if(kind.value==="fomc")wi=dir===0?2:(dir>0?0:1);
+    v.textContent=k.word[wi]+" ("+(diff>0?"+":"")+(Math.round(diff*100)/100)+k.unit+")";
+    function cell(n,s){var c=s>0?"up":s<0?"dn":"fl",a=s>0?"Up":s<0?"Down":"Flat";return '<div class="mv"><span class="label">'+n+'</span><b class="'+c+'">'+a+'</b></div>'}
+    var s=tight>0?1:tight<0?-1:0;
+    m.innerHTML=cell("US dollar",s)+cell("Treasury yields",s)+cell("Gold",-s)+cell("Nasdaq / US tech",-s);
+  }
+  if(!load()){}
+  [kind].forEach(function(el){el.addEventListener("change",function(){var k=K[kind.value];cons.value=k.c;est.value=k.e;save();render()})});
+  [cons,est].forEach(function(el){el.addEventListener("input",function(){save();render()})});
+  render();
+})();
+</script>
