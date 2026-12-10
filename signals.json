@@ -1,6 +1,6 @@
 {
   "mode": "live",
-  "generated_at": "2026-12-10T01:09:12+00:00",
+  "generated_at": "2026-12-10T03:30:56+00:00",
   "indicators": {
     "gas_change_pct": -13.681815460152086,
     "claims_change_pct": -0.6402048655569782,
@@ -36,7 +36,7 @@
       "time": "2026-12-10T13:30:00Z",
       "type": "cpi",
       "consensus": -0.1,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     },
     {
       "direction": "none",
@@ -54,7 +54,7 @@
       "time": "2026-12-15T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     },
     {
       "direction": "none",
@@ -72,7 +72,7 @@
       "time": "2027-01-08T13:30:00Z",
       "type": "nfp",
       "consensus": null,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     },
     {
       "direction": "none",
@@ -90,7 +90,7 @@
       "time": "2027-01-13T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     },
     {
       "direction": "none",
@@ -108,7 +108,7 @@
       "time": "2027-01-14T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     },
     {
       "direction": "hot",
@@ -136,7 +136,7 @@
       "time": "2027-01-27T19:00:00Z",
       "type": "fomc",
       "consensus": null,
-      "generated_at": "2026-12-10T01:09:12+00:00"
+      "generated_at": "2026-12-10T03:30:56+00:00"
     }
   ]
 }
