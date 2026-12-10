@@ -1,60 +1,44 @@
 {
   "mode": "live",
-  "generated_at": "2026-12-10T13:23:55+00:00",
+  "generated_at": "2026-12-10T15:30:25+00:00",
   "indicators": {
-    "gas_change_pct": -13.681815460152086,
-    "claims_change_pct": -0.6402048655569782,
+    "claims_change_pct": -2.0434227330779056,
     "adp_change": 76000.0,
     "payroll_avg3": 47.0,
-    "cpi_last_mom": 0.35028456904293137,
+    "cpi_last_mom": -0.08296886297098838,
     "unrate_change_3m": -0.09999999999999964
   },
   "signals": [
-    {
-      "direction": "neutral",
-      "confidence": "low",
-      "score": 0,
-      "votes": [
-        {
-          "vote": -1,
-          "why": "Gasoline -13.7% (4-week average vs prior 4)"
-        },
-        {
-          "vote": 1,
-          "why": "Last CPI 0.35% vs consensus -0.10% (persistence)"
-        }
-      ],
-      "summary": "No clear lean",
-      "lean": {
-        "US dollar": 0,
-        "Treasury yields": 0,
-        "Gold": 0,
-        "Nasdaq / US tech": 0
-      },
-      "id": "cpi-nov",
-      "title": "Consumer Price Index, November",
-      "time": "2026-12-10T13:30:00Z",
-      "type": "cpi",
-      "consensus": -0.1,
-      "generated_at": "2026-12-10T13:23:55+00:00"
-    },
     {
       "direction": "none",
       "confidence": "none",
       "score": 0,
       "votes": [
         {
-          "vote": -1,
-          "why": "Gasoline -13.7% (4-week average vs prior 4)"
+          "vote": 0,
+          "why": "Last CPI -0.08% vs consensus -0.10% (persistence)"
         }
       ],
+      "summary": "Not enough data for a signal. Fill in the consensus and add a FRED key.",
+      "id": "cpi-nov",
+      "title": "Consumer Price Index, November",
+      "time": "2026-12-10T13:30:00Z",
+      "type": "cpi",
+      "consensus": -0.1,
+      "generated_at": "2026-12-10T15:30:25+00:00"
+    },
+    {
+      "direction": "none",
+      "confidence": "none",
+      "score": 0,
+      "votes": [],
       "summary": "Not enough data for a signal. Fill in the consensus and add a FRED key.",
       "id": "ppi-nov",
       "title": "Producer Price Index, November",
       "time": "2026-12-15T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T13:23:55+00:00"
+      "generated_at": "2026-12-10T15:30:25+00:00"
     },
     {
       "direction": "none",
@@ -63,7 +47,7 @@
       "votes": [
         {
           "vote": 0,
-          "why": "Jobless claims -0.6% (falling claims support jobs)"
+          "why": "Jobless claims -2.0% (falling claims support jobs)"
         }
       ],
       "summary": "Not enough data for a signal. Fill in the consensus and add a FRED key.",
@@ -72,71 +56,61 @@
       "time": "2027-01-08T13:30:00Z",
       "type": "nfp",
       "consensus": null,
-      "generated_at": "2026-12-10T13:23:55+00:00"
+      "generated_at": "2026-12-10T15:30:25+00:00"
     },
     {
       "direction": "none",
       "confidence": "none",
       "score": 0,
-      "votes": [
-        {
-          "vote": -1,
-          "why": "Gasoline -13.7% (4-week average vs prior 4)"
-        }
-      ],
+      "votes": [],
       "summary": "Not enough data for a signal. Fill in the consensus and add a FRED key.",
       "id": "cpi-jan",
       "title": "Consumer Price Index, December",
       "time": "2027-01-13T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T13:23:55+00:00"
+      "generated_at": "2026-12-10T15:30:25+00:00"
     },
     {
       "direction": "none",
       "confidence": "none",
       "score": 0,
-      "votes": [
-        {
-          "vote": -1,
-          "why": "Gasoline -13.7% (4-week average vs prior 4)"
-        }
-      ],
+      "votes": [],
       "summary": "Not enough data for a signal. Fill in the consensus and add a FRED key.",
       "id": "ppi-jan",
       "title": "Producer Price Index, December",
       "time": "2027-01-14T13:30:00Z",
       "type": "cpi",
       "consensus": null,
-      "generated_at": "2026-12-10T13:23:55+00:00"
+      "generated_at": "2026-12-10T15:30:25+00:00"
     },
     {
-      "direction": "hot",
+      "direction": "cool",
       "confidence": "medium",
-      "score": 1,
+      "score": -1,
       "votes": [
         {
-          "vote": 1,
-          "why": "Latest CPI 0.35% m/m"
+          "vote": -1,
+          "why": "Latest CPI -0.08% m/m"
         },
         {
           "vote": 0,
           "why": "Unemployment rate -0.1 pt over 3 months"
         }
       ],
-      "summary": "More hawkish than priced",
+      "summary": "More dovish than priced",
       "lean": {
-        "US dollar": 1,
-        "Treasury yields": 1,
-        "Gold": -1,
-        "Nasdaq / US tech": -1
+        "US dollar": -1,
+        "Treasury yields": -1,
+        "Gold": 1,
+        "Nasdaq / US tech": 1
       },
       "id": "fomc-jan",
       "title": "FOMC rate decision, January",
       "time": "2027-01-27T19:00:00Z",
       "type": "fomc",
       "consensus": null,
-      "generated_at": "2026-12-10T13:23:55+00:00"
+      "generated_at": "2026-12-10T15:30:25+00:00"
     }
   ]
 }
